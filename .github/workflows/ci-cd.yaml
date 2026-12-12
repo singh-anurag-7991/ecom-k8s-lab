@@ -32,7 +32,8 @@ jobs:
           for svc in user-service order-service payment-service notification-service; do
             IMAGE="ghcr.io/${OWNER}/ecom-k8s-lab/${svc}:${TAG}"
             echo "Building $IMAGE ..."
-            docker build -t "$IMAGE" "./services/${svc}"
+            docker build --provenance=false -t "$IMAGE" "./services/${svc}"
+
             docker push "$IMAGE"
             sed -i "s|image: ghcr.io/.*${svc}:.*|image: ${IMAGE}|g" "k8s/${svc}.yaml"
           done
