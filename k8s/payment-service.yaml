@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: payment-service
-          image: ghcr.io/singh-anurag-7991/ecom-k8s-lab/payment-service:latest
+          image: ghcr.io/singh-anurag-7991/ecom-k8s-lab/payment-service:f4bd1eb
           ports:
             - containerPort: 8083
           readinessProbe:
